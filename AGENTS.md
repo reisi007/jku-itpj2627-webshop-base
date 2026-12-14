@@ -1,4 +1,4 @@
-# Agents.md — Webshop Backend (IT Project 2026/27)
+# AGENTS.md — Webshop Backend (IT Project 2026/27)
 
 **Rules only, no decisions:** This file contains rules only — instructions that apply to any work in this repo. Durable decisions, rationale, measurements and history do not belong here but in `docs/`/`features/` (or the project docs); open work goes to `Agents.todo.md`, settled matters to git history.
 
@@ -24,6 +24,7 @@ Project context: see `README.md`. Contract: `openapi.yaml` (generated, committed
 | `pnpm test`         | `vitest run`                                   |
 | `pnpm openapi`      | Generate/refresh committed `openapi.yaml`      |
 | `pnpm client`       | Run CLI demo client against a running server   |
+| `node scripts/generate-data.mjs` | Regenerate default `data/dataset.json` (never hand-edit it) |
 
 Env vars: `PORT` (default 3000), `HOST` (default 0.0.0.0), `DATASET_PATH`
 (default `data/dataset.json` — swap datasets without code changes).
@@ -41,7 +42,7 @@ src/routes/*.ts       # route plugins per resource
 scripts/openapi.ts    # boots server, writes swagger YAML to openapi.yaml
 client/demo.ts        # CLI demo client (plain fetch, no deps)
 test/*.test.ts        # vitest suites (use buildServer + fastify.inject)
-openapi.yaml          # generated, committed — contract for the frontend team
+openapi.yaml          # generated, committed — contract for the frontend team; regenerate, never hand-edit
 ```
 
 ## API contract (do not deviate)
