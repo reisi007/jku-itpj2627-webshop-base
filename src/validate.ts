@@ -38,6 +38,7 @@ export function validateCart(request: ValidateRequest, dataset: Dataset): Valida
   const validItems: ShipmentItem[] = [];
   const offerMap = buildOfferMap(dataset);
 
+  const quantities = new Map<string, number>();
   for (const item of request.items) {
     const entry = offerMap.get(item.offerId);
 
@@ -51,6 +52,12 @@ export function validateCart(request: ValidateRequest, dataset: Dataset): Valida
       continue;
     }
 
+    quantities.set(item.offerId, (quantities.get(item.offerId) ?? 0) + item.quantity);
+  }
+
+  for (const [offerId, quantity] of quantities) {
+    const item = { offerId, quantity };
+    const entry = offerMap.get(offerId)!;
     if (item.quantity > stockAvailable(entry.offer.stock)) {
       issues.push({ code: "OUT_OF_STOCK", message: `Insufficient stock for offer ${item.offerId}: requested ${item.quantity}, available ${entry.offer.stock}`, offerId: item.offerId });
       continue;
