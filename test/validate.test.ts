@@ -119,6 +119,23 @@ describe("validateCart", () => {
     }
   });
 
+  it("validates repeated offer quantities together", () => {
+    const offer = findOffer((o) => o.stock === "LITTLE");
+    expect(offer).not.toBeNull();
+    const items = (a: number, b: number) => [
+      { offerId: offer!.offerId, quantity: a },
+      { offerId: offer!.offerId, quantity: b },
+    ];
+    const rejected = validateCart({ items: items(6, 6) }, dataset);
+    expect(rejected.valid).toBe(false);
+    expect(rejected.issues.map((issue) => issue.code)).toContain("OUT_OF_STOCK");
+    expect(rejected.shipments).toHaveLength(0);
+    const accepted = validateCart({ items: items(4, 6) }, dataset);
+    expect(accepted.valid).toBe(true);
+    expect(accepted.shipments[0].items[0].quantity).toBe(10);
+    expect(accepted.totals.items).toBe(offer!.price * 10);
+  });
+
   it("shipment grouping: different vendors produce separate shipments", () => {
     const offer1 = findOffer((o) => {
       const wh = dataset.warehouses.find(
